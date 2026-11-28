@@ -54,6 +54,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Introduced `qa:fast` validation for links, syntax, structured data, image descriptors, and booking-date behavior.
 - Added GitHub Actions CI running `qa:fast` and production builds for `main`, with accessibility checks on pull requests and manual runs.
 - Packaged third-party license notices with production assets and verified their presence during builds.
+- Established canonical header and footer partials synchronized into all root pages by `sync:partials`, with a read-only `check:partials` gate in `qa:fast` and production builds.
 
 ### Changed
 

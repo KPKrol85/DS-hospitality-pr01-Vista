@@ -29,6 +29,7 @@ Vista Hotels & Travel to demonstracyjny, statyczny serwis wielostronicowy dla fi
 ├── contact.html
 ├── css/
 ├── js/
+├── partials/
 ├── assets/
 ├── pwa/
 ├── scripts/
@@ -36,7 +37,7 @@ Vista Hotels & Travel to demonstracyjny, statyczny serwis wielostronicowy dla fi
 └── site.webmanifest
 ```
 
-Pozostałe pliki HTML w katalogu głównym obejmują oferty, stronę o projekcie, dokumenty prawne oraz strony błędu i trybu offline. Źródłowe style zaczynają się w `css/style.css` i `css/modules/`, a logika w `js/script.js` i `js/features/`. Obrazy wejściowe znajdują się w `assets/img/src/`, przygotowane warianty w `assets/img/optimized/`, a dane strukturalne stron w `assets/seo/`.
+Pozostałe pliki HTML w katalogu głównym obejmują oferty, stronę o projekcie, dokumenty prawne oraz strony błędu i trybu offline. Źródłowe style zaczynają się w `css/style.css` i `css/modules/`, a logika w `js/script.js` i `js/features/`. Kanonicznym źródłem wspólnego nagłówka i stopki są `partials/header.html` i `partials/footer.html`. Obrazy wejściowe znajdują się w `assets/img/src/`, przygotowane warianty w `assets/img/optimized/`, a dane strukturalne stron w `assets/seo/`.
 
 ### Instalacja
 
@@ -56,6 +57,16 @@ npm run dev
 
 Serwer działa pod adresem `http://127.0.0.1:8181` i udostępnia bezpośrednio kanoniczne źródła: strony HTML z katalogu głównego, czytelne `css/style.css` i `js/script.js` wraz z modułami JavaScript oraz zasoby publiczne. Po zapisaniu zmian w tych plikach przeglądarka automatycznie przeładowuje stronę. Skrypt przeładowania jest dodawany tylko do odpowiedzi serwera i nie zmienia plików źródłowych. Praca lokalna nie wymaga wygenerowanych plików `.min` ani wcześniejszego buildu produkcyjnego, a serwer nie tworzy ani nie zmienia `dist/`. Nie odtwarza funkcji platformy Netlify, takich jak Netlify Forms, Edge Functions, nagłówki czy przekierowania. Strony źródłowe można też serwować dowolnym statycznym serwerem HTTP, bez automatycznego przeładowania. Tryb deweloperski nie inicjuje trybu offline. Kod deweloperski sprawdza i usuwa wcześniejszą rejestrację Vista dla jej właściwego zakresu oraz pamięci podręczne należące do Vista, jeśli pozostały po uruchomieniu produkcyjnego pakietu na tym samym originie.
 
+#### Nagłówek i stopka
+
+Nagłówek i stopkę edytuje się wyłącznie w `partials/header.html` i `partials/footer.html`. Strony w katalogu głównym zawierają ich zsynchronizowane kopie między znacznikami `<!-- partial:header:start … -->` i `<!-- partial:header:end -->` oraz odpowiednimi znacznikami stopki, dzięki czemu pozostają kompletnymi dokumentami bez buildu i bez wstrzykiwania kodu w przeglądarce. Po zmianie partiala uruchom:
+
+```bash
+npm run sync:partials
+```
+
+Skrypt aktualizuje tylko oznaczone regiony i zapisuje wyłącznie zmienione pliki. Stan zależny od strony wynika z nazwy pliku: odnośniki list prowadzące do bieżącej strony otrzymują `aria-current="page"`, odnośniki do fragmentu tej samej strony są skracane (np. `contact.html#form` → `#form` na `contact.html`), a `404.html` otrzymuje lokalne ścieżki od katalogu głównego. Regionów nie należy edytować ręcznie; treść poza nimi należy do danej strony. `npm run check:partials` sprawdza zgodność bez zapisywania plików. Serwer deweloperski nie obserwuje `partials/`, więc przeładowanie następuje po synchronizacji, gdy zmienią się strony HTML.
+
 ### Build produkcyjny
 
 Po zmianie obrazów źródłowych można odtworzyć ich warianty, a następnie zbudować pełny pakiet dystrybucyjny:
@@ -65,7 +76,7 @@ npm run img:opt
 npm run build
 ```
 
-`npm run build` jest aliasem `npm run build:dist`. Obie komendy czyszczą `dist/`, generują z aktualnych źródeł `dist/css/style.min.css` i `dist/js/script.min.js`, pakują wymagane pliki publiczne, przepisują odwołania w kopiach HTML i weryfikują wynik. Produkcyjny HTML otrzymuje znacznik `data-vista-build="production"`, który udostępnia akcje instalacji i trybu offline. Worker powstaje po przygotowaniu zasobów pakietu. `npm run build:css` i `npm run build:js` tworzą osobne pliki w `dist/` bez czyszczenia pozostałej zawartości; `npm run dist:clean` usuwa tylko wygenerowany katalog `dist/`. Plików w `dist/` nie należy edytować ręcznie ani dodawać do repozytorium.
+`npm run build` jest aliasem `npm run build:dist`. Obie komendy najpierw uruchamiają `check:partials` i kończą się błędem przed czyszczeniem `dist/`, jeśli regiony nagłówka lub stopki są nieaktualne lub nieprawidłowe. Następnie czyszczą `dist/`, generują z aktualnych źródeł `dist/css/style.min.css` i `dist/js/script.min.js`, pakują wymagane pliki publiczne, przepisują odwołania w kopiach HTML i weryfikują wynik. Produkcyjny HTML otrzymuje znacznik `data-vista-build="production"`, który udostępnia akcje instalacji i trybu offline. Worker powstaje po przygotowaniu zasobów pakietu. `npm run build:css` i `npm run build:js` tworzą osobne pliki w `dist/` bez czyszczenia pozostałej zawartości; `npm run dist:clean` usuwa tylko wygenerowany katalog `dist/`. Plików w `dist/` nie należy edytować ręcznie ani dodawać do repozytorium.
 
 Build automatycznie wykrywa wszystkie pliki `*.html` w katalogu głównym; nie wymaga ręcznego wykazu stron. Gotowy `dist/` można obejrzeć lokalnie:
 
@@ -82,7 +93,7 @@ npm run qa:fast
 npm run test:a11y
 ```
 
-`qa:fast` to szybka kontrola do codziennej pracy. Uruchamia kolejno `check:links`, `check:syntax`, `check:booking-date`, `check:jsonld` i `check:image-descriptors`: sprawdza lokalne odwołania, składnię JavaScript i JSON, walidację daty przez lokalne wykonanie Edge Function, zgodność par JSON-LD oraz zgodność deskryptorów szerokości `srcset` z rzeczywistą szerokością obrazów. Nie uruchamia przeglądarki ani buildu i zatrzymuje się na pierwszym błędzie. Każdą kontrolę można uruchomić osobno. Źródłem prawdy dla komend i ich kolejności jest `package.json`; szczegóły opisuje utrzymywany [przewodnik workflow](docs/settings.md).
+`qa:fast` to szybka kontrola do codziennej pracy. Uruchamia kolejno `check:partials`, `check:links`, `check:syntax`, `check:booking-date`, `check:jsonld` i `check:image-descriptors`: sprawdza zgodność nagłówka i stopki stron z partialami, lokalne odwołania, składnię JavaScript i JSON, walidację daty przez lokalne wykonanie Edge Function, zgodność par JSON-LD oraz zgodność deskryptorów szerokości `srcset` z rzeczywistą szerokością obrazów. Nie uruchamia przeglądarki ani buildu i zatrzymuje się na pierwszym błędzie. Każdą kontrolę można uruchomić osobno. Źródłem prawdy dla komend i ich kolejności jest `package.json`; szczegóły opisuje utrzymywany [przewodnik workflow](docs/settings.md).
 
 `test:a11y` to osobna, wolniejsza kontrola w przeglądarce. Serwuje strony źródłowe i uruchamia reguły axe-core w Chromium przez Playwright dla skonfigurowanych scenariuszy. Korzysta z wersji `playwright` i `axe-core` zapisanych w `package-lock.json` i zainstalowanych przez `npm ci`; nie pobiera pakietów podczas uruchomienia. Wymaga przeglądarki Chromium dla Playwright, którą można zainstalować poleceniem `npx playwright install chromium`. Skrypt `npm test` jest placeholderem, który kończy się błędem.
 
@@ -151,6 +162,7 @@ Vista Hotels & Travel is a demonstrational static multi-page site for a fictiona
 ├── contact.html
 ├── css/
 ├── js/
+├── partials/
 ├── assets/
 ├── pwa/
 ├── scripts/
@@ -158,7 +170,7 @@ Vista Hotels & Travel is a demonstrational static multi-page site for a fictiona
 └── site.webmanifest
 ```
 
-Other root HTML files cover offers, project information, legal documents, and error and offline pages. Canonical styles start in `css/style.css` and `css/modules/`, while behavior starts in `js/script.js` and `js/features/`. Input images are in `assets/img/src/`, prepared variants in `assets/img/optimized/`, and per-page structured data in `assets/seo/`.
+Other root HTML files cover offers, project information, legal documents, and error and offline pages. Canonical styles start in `css/style.css` and `css/modules/`, while behavior starts in `js/script.js` and `js/features/`. The shared header and footer are owned by `partials/header.html` and `partials/footer.html`. Input images are in `assets/img/src/`, prepared variants in `assets/img/optimized/`, and per-page structured data in `assets/seo/`.
 
 ### Installation
 
@@ -178,6 +190,16 @@ npm run dev
 
 The server runs at `http://127.0.0.1:8181` and serves canonical sources directly: root HTML pages, readable `css/style.css` and `js/script.js` with JavaScript modules, and public assets. Saving changes to these files reloads the browser automatically. The reload script is added only to server responses and does not modify source files. Local development does not require generated `.min` files or a prior production build, and the server does not create or modify `dist/`. It does not emulate Netlify platform features such as Netlify Forms, Edge Functions, headers, or redirects. Source pages can also be served by any static HTTP server, without automatic reload. Development mode does not initialize offline mode. Development code checks for and removes an earlier Vista registration within its intended scope and Vista-owned caches if they remain after serving the production package on the same origin.
 
+#### Header and Footer
+
+Edit the header and footer only in `partials/header.html` and `partials/footer.html`. Root pages contain synchronized copies between `<!-- partial:header:start … -->` and `<!-- partial:header:end -->` and the matching footer markers, so they remain complete documents without a build or browser-side injection. After changing a partial, run:
+
+```bash
+npm run sync:partials
+```
+
+The script updates only the marked regions and writes only changed files. Page-specific state is derived from the file name: list links to the current page receive `aria-current="page"`, same-page fragment links are shortened (for example, `contact.html#form` becomes `#form` on `contact.html`), and `404.html` receives root-relative local paths. Do not edit the regions by hand; content outside them belongs to each page. `npm run check:partials` validates synchronization without writing files. The development server does not watch `partials/`, so the browser reloads after synchronization changes the HTML pages.
+
 ### Production Build
 
 After changing source images, their variants can be regenerated before building the full distribution package:
@@ -187,7 +209,7 @@ npm run img:opt
 npm run build
 ```
 
-`npm run build` is an alias for `npm run build:dist`. Both commands clean `dist/`, generate `dist/css/style.min.css` and `dist/js/script.min.js` from current sources, package the required public files, rewrite references in copied HTML, and verify the result. Production HTML receives a `data-vista-build="production"` marker that enables the installation and offline controls. The worker is generated after the package assets are prepared. `npm run build:css` and `npm run build:js` create their individual files in `dist/` without cleaning other output; `npm run dist:clean` removes only the generated `dist/` directory. Files in `dist/` should not be edited manually or committed.
+`npm run build` is an alias for `npm run build:dist`. Both commands first run `check:partials` and fail before cleaning `dist/` if a header or footer region is stale or invalid. They then clean `dist/`, generate `dist/css/style.min.css` and `dist/js/script.min.js` from current sources, package the required public files, rewrite references in copied HTML, and verify the result. Production HTML receives a `data-vista-build="production"` marker that enables the installation and offline controls. The worker is generated after the package assets are prepared. `npm run build:css` and `npm run build:js` create their individual files in `dist/` without cleaning other output; `npm run dist:clean` removes only the generated `dist/` directory. Files in `dist/` should not be edited manually or committed.
 
 The build automatically discovers all root `*.html` files; no manual page list is required. Preview the completed `dist/` locally:
 
@@ -204,7 +226,7 @@ npm run qa:fast
 npm run test:a11y
 ```
 
-`qa:fast` is the fast check for everyday work. It runs `check:links`, `check:syntax`, `check:booking-date`, `check:jsonld`, and `check:image-descriptors` in order: local references, JavaScript and JSON syntax, date validation by executing the Edge Function locally, JSON-LD pair equivalence, and `srcset` width descriptors against decoded image widths. It launches no browser or build and stops at the first failure. Each check can also be run separately. `package.json` is authoritative for commands and their order; details are in the maintained [workflow guide](docs/settings.md).
+`qa:fast` is the fast check for everyday work. It runs `check:partials`, `check:links`, `check:syntax`, `check:booking-date`, `check:jsonld`, and `check:image-descriptors` in order: header and footer synchronization, local references, JavaScript and JSON syntax, date validation by executing the Edge Function locally, JSON-LD pair equivalence, and `srcset` width descriptors against decoded image widths. It launches no browser or build and stops at the first failure. Each check can also be run separately. `package.json` is authoritative for commands and their order; details are in the maintained [workflow guide](docs/settings.md).
 
 `test:a11y` is a separate, slower browser check. It serves the source pages and runs axe-core rules in Chromium through Playwright for the configured scenarios. It uses the `playwright` and `axe-core` versions recorded in `package-lock.json` and installed by `npm ci`; it does not download packages at run time. It requires a Playwright Chromium browser, which can be installed with `npx playwright install chromium`. The `npm test` script is a placeholder that exits with an error.
 

@@ -285,7 +285,7 @@ async function verifyDistribution(htmlPages) {
   }
 
   const distFiles = await listDistFiles();
-  if (distFiles.some((file) => file === "css/style.css" || file === "js/script.js" || file.startsWith("js/features/") || file.startsWith("assets/img/src/"))) {
+  if (distFiles.some((file) => file === "css/style.css" || file === "js/script.js" || file.startsWith("js/features/") || file.startsWith("assets/img/src/") || file.startsWith("partials/"))) {
     throw new Error("Development-only source files were packaged into dist.");
   }
 

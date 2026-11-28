@@ -1,10 +1,10 @@
 # Dist Pipeline Notes
 
-`npm run build` and `npm run build:dist` both create a fresh, complete `dist/` from canonical sources. The workflow removes the old package, generates and verifies CSS and JavaScript directly in `dist/`, copies public assets, rewrites packaged HTML, generates the production service worker, and verifies the package. Standalone `build:css` and `build:js` write only their respective bundles without clearing other output. Source HTML remains readable and usable without generated `.min` files. Packaged HTML receives `data-vista-build="production"` to enable the installation and offline controls. Root `netlify.toml` runs the full build and publishes `dist/`.
+`npm run build` and `npm run build:dist` both create a fresh, complete `dist/` from canonical sources. The workflow first runs `check:partials`, which fails before `dist/` is touched if a header or footer region is stale or invalid. It then removes the old package, generates and verifies CSS and JavaScript directly in `dist/`, copies public assets, rewrites packaged HTML, generates the production service worker, and verifies the package. Standalone `build:css` and `build:js` write only their respective bundles without clearing other output. Source HTML remains readable and usable without generated `.min` files. Packaged HTML receives `data-vista-build="production"` to enable the installation and offline controls. Root `netlify.toml` runs the full build and publishes `dist/`.
 
 ## Copied HTML pages
 
-`scripts/build-dist.mjs` automatically discovers all regular root `*.html` files. It packages them according to the source asset-tag contract, rewrites their production references, and includes them in the generated worker's precache list. The worker uses the list after explicit offline activation or when updating a confirmed offline installation. No separate page list or fixed package page count is maintained here; see the [project context](CONTEXT-PROJECT.md#maintenance-rules) for page-maintenance requirements.
+`scripts/build-dist.mjs` automatically discovers all regular root `*.html` files. It packages them according to the source asset-tag contract, rewrites their production references, and includes them in the generated worker's precache list. Packaged pages contain the already synchronized header and footer regions, including their marker comments; the build does not render partials. The worker uses the list after explicit offline activation or when updating a confirmed offline installation. No separate page list or fixed package page count is maintained here; see the [project context](CONTEXT-PROJECT.md#maintenance-rules) for page-maintenance requirements.
 
 ## Generated production paths
 
@@ -49,6 +49,7 @@ The build copies the two root documents directly and the upstream license files 
 - `assets/img/src/`
 - `assets/img/optimized/test/`
 - `assets/img/optimized/.gitkeep`
+- `partials/` (distribution verification fails if it is packaged)
 - `scripts/`
 - `node_modules/`
 - `postcss.config.cjs`

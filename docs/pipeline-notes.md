@@ -6,7 +6,8 @@ This document summarizes the current development, build, verification, and deplo
 
 ## Source entrypoints
 
-- **HTML:** Root `*.html` files.
+- **HTML:** Root `*.html` files, except their marked header and footer regions.
+- **Shared header and footer:** `partials/header.html` and `partials/footer.html`, synchronized into the marked regions of every root page by `npm run sync:partials`.
 - **CSS:** `css/style.css`, with modules in `css/modules/`.
 - **JavaScript:** `js/script.js`, with features in `js/features/`.
 - **Images:** `assets/img/src/`, with optimized variants in `assets/img/optimized/`.
@@ -15,9 +16,10 @@ Canonical source files remain directly usable during development. Production bun
 
 ## Development and production
 
-- `npm run dev` serves canonical sources with live reload at `http://127.0.0.1:8181`.
+- `npm run dev` serves canonical sources with live reload at `http://127.0.0.1:8181`. It does not watch `partials/`; pages reload after explicit synchronization changes them.
+- `npm run sync:partials` writes the partials into the marked page regions; `npm run check:partials` validates them without writing files.
 - `npm run build` executes the complete production pipeline through `build:dist`.
-- The production build cleans `dist/`, generates and verifies CSS and JavaScript bundles, packages public files, rewrites HTML asset references, generates the production Service Worker, and verifies the distribution.
+- The production build first runs `check:partials` and stops before cleaning `dist/` if a region is stale or invalid. It then cleans `dist/`, generates and verifies CSS and JavaScript bundles, packages public files, rewrites HTML asset references, generates the production Service Worker, and verifies the distribution.
 - Production HTML receives `data-vista-build="production"` to enable the installation and offline controls. The offline control registers the Service Worker on request. An existing automatic registration can receive the guarded worker through the browser update lifecycle.
 - `npm run preview` serves an existing production package at `http://127.0.0.1:8182/` without rebuilding it.
 
@@ -29,6 +31,7 @@ Development mode does not require production bundles or register the production 
 
 - `dev`
 - `preview`
+- `sync:partials`
 
 ### Production build
 
@@ -47,6 +50,7 @@ Development mode does not require production bundles or register the production 
 ### Quality assurance
 
 - `qa:fast`
+- `check:partials`
 - `check:links`
 - `check:syntax`
 - `check:booking-date`
@@ -69,6 +73,8 @@ The workflow runs on pushes and pull requests targeting `main`, as well as manua
 1. Install dependencies using `npm ci`.
 2. Run `npm run qa:fast`.
 3. Run `npm run build`.
+
+Both commands include `check:partials`, so stale or invalid header and footer regions fail CI.
 
 **Accessibility:**
 
