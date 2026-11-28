@@ -41,7 +41,7 @@ Pozostałe pliki HTML w katalogu głównym obejmują oferty, stronę o projekcie
 
 ### Instalacja
 
-Projekt używa npm i zawiera `package-lock.json`:
+Projekt używa npm i zawiera `package-lock.json` (CI w GitHub Actions korzysta z Node.js 22):
 
 ```bash
 npm ci
@@ -174,7 +174,7 @@ Other root HTML files cover offers, project information, legal documents, and er
 
 ### Installation
 
-The project uses npm and includes `package-lock.json`:
+The project uses npm and includes `package-lock.json` (GitHub Actions CI uses Node.js 22):
 
 ```bash
 npm ci

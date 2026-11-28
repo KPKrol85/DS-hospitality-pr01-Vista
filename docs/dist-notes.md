@@ -4,7 +4,28 @@
 
 ## Copied HTML pages
 
-`scripts/build-dist.mjs` automatically discovers all regular root `*.html` files. It packages them according to the source asset-tag contract, rewrites their production references, and includes them in the generated worker's precache list. Packaged pages contain the already synchronized header and footer regions, including their marker comments; the build does not render partials. The worker uses the list after explicit offline activation or when updating a confirmed offline installation. No separate page list or fixed package page count is maintained here; see the [project context](CONTEXT-PROJECT.md#maintenance-rules) for page-maintenance requirements.
+`scripts/build-dist.mjs` automatically discovers all regular root `*.html` files. It packages them according to the source asset-tag contract, rewrites their production references, and includes them in the generated worker's precache list. Packaged pages contain the already synchronized header and footer regions, including their marker comments; the build does not render partials. The worker uses the list after explicit offline activation or when updating a confirmed offline installation. No separate page list or fixed package page count is maintained here; see [New root pages](#new-root-pages) for page requirements.
+
+## New root pages
+
+Enforced by the build (`scripts/build-dist.mjs`):
+
+- Exactly one `<html>` element without `data-vista-build`, one `href="css/style.css"` stylesheet reference, and one `<script>` with `src="js/script.js?vista-dev-1"`.
+- `404.html` is served at arbitrary URLs, so it uses root-relative paths instead: `/css/style.css` and `/js/script.js?vista-dev-1`.
+- References to `assets/img/src/` images are rewritten to matching optimized files when available; otherwise, the source images must exist and are copied as-is.
+
+Enforced by `qa:fast` (and `check:partials` also by the build):
+
+- `check:partials`: valid header and footer marker regions, header before footer (see the [workflow guide](settings.md#shared-header-and-footer)). In `404.html`, synchronized links and sources are rendered root-relative.
+- `check:jsonld`: exactly one `<meta name="ld-json">` referencing a JSON file in `assets/seo/` and exactly one embedded `<script type="application/ld+json" data-seo-jsonld="fallback">`; both must contain equivalent parsed JSON, so they are updated together.
+- `check:links` and `check:image-descriptors`: valid local references and `srcset` width descriptors.
+
+Maintenance conventions (not checked automatically):
+
+- Follow the existing `assets/seo/ld-<page>.json` naming pattern for the external JSON-LD file.
+- Keep page-specific content in `404.html` root-relative as well.
+- Provide page-specific title, description, canonical URL, and Open Graph and Twitter metadata on the public origin.
+- Add indexable pages to `sitemap.xml`; `check:links` verifies existing entries but does not require new ones.
 
 ## Generated production paths
 

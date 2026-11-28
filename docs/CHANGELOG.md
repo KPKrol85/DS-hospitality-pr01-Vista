@@ -40,6 +40,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Aligned displayed contact formatting, form placeholders, and the cookies-policy operator identity with the owner-approved author details.
 - Documented inquiry legal bases, form-submission and correspondence retention periods, and Netlify's Akismet spam-filtering subprocessor in the privacy policy.
 - Corrected public disclosures about embedded map loading, offline caching, and optional inquiry fields.
+- Clarified inquiry data retention, email handling, and the limits of the form confirmation page.
 - Clarified the privacy policy’s disclosures on technical data, service providers, international transfers, retention, and safeguards.
 
 ### Build and Tooling
@@ -67,6 +68,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Reworded the offer-prefilled inquiry message and the About page 24/7 figure to keep fictional hotel services separate from the author's real contact channels.
 - Unified the featured Luxury Suite name across the homepage and room catalogue and aligned offers page metadata with the current catalogue.
 - Consolidated theme colours and gradients into shared palette tokens.
+- Migrated canonical URLs, social metadata, structured data, the sitemap, and the robots sitemap reference to the `ds-hospitality-pr01-vista.netlify.app` public origin.
 - Replaced repeated inline SVG icons with a cached, reusable 15-symbol sprite.
 - Replaced the 1.7 MB raster-embedded theme-toggle graphics with original sun and moon sprite symbols selected by the resolved theme from first paint, with a reduced-motion-aware rotating cross-fade.
 - Redesigned the contact page with a responsive two-column layout, integrated map, and clearer form hierarchy.
@@ -94,7 +96,6 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ### Fixed
 
-- Clarified inquiry data retention, email handling, and the limits of the form confirmation page.
 - Removed inaccurate primary-image structured data from five pages while preserving social-sharing metadata.
 - Aligned the header brand link's accessible name with its visible Vista Hotels & Travel label to meet WCAG 2.5.3.
 - Corrected homepage project inquiry CTAs to open the contact form instead of the footer-adjacent CTA section.
@@ -133,4 +134,3 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added reduced-motion regression coverage for gallery category scrolling.
 - Added optional stay-detail coverage for contact-only, partial-date and invalid-pair inquiries with and without JavaScript.
 - Fixed the navigation breakpoint accessibility scenario to verify the current cross-page contact CTA instead of a removed in-page anchor.
-- Verified clean production builds and eight Playwright/axe accessibility scenarios without reported violations.
