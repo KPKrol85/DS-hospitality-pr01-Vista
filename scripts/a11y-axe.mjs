@@ -396,7 +396,7 @@ function contactValidationScenario(preference, colorScheme) {
       await assertErrorContrast(page, ids, label);
       assert.equal(page.url(), contactUrl, 'Invalid submission must remain on contact.html');
       assert.equal(await form.locator('[role="status"]').count(), 0,
-        'The form must not contain inline success feedback; only /dziekujemy.html confirms submission');
+        'The form must not contain inline success feedback; only /thank-you.html confirms submission');
       assert.deepEqual(formPosts, [], 'Invalid submission must not POST to the Vista form action');
 
       // Model A1: an informational privacy notice replaces any required privacy checkbox.
@@ -405,7 +405,7 @@ function contactValidationScenario(preference, colorScheme) {
       assert.equal(await privacy.isVisible(), true, 'Privacy notice must be visible in the form');
       assert.match(await privacy.innerText(), /Administratorem danych jest Kamil Król \(KP_Code Digital Studio\)\./);
       const privacyLink = privacy.getByRole('link', { name: 'Polityka prywatności', exact: true });
-      assert.equal(new URL(await privacyLink.evaluate((link) => link.href)).pathname, '/polityka-prywatnosci.html',
+      assert.equal(new URL(await privacyLink.evaluate((link) => link.href)).pathname, '/privacy-policy.html',
         'Privacy notice must link to the privacy policy');
       assert.equal(await privacy.evaluate((element) =>
         Boolean(element.compareDocumentPosition(element.closest('form').querySelector('.form__actions'))
@@ -680,7 +680,7 @@ function contactOptionalStayScenario() {
       const form = page.locator('form[data-form]');
       const formAction = new URL(await form.evaluate((element) => element.action));
       assert.equal(formAction.origin, new URL(contactUrl).origin, 'Vista form action must remain same-origin');
-      assert.equal(formAction.pathname, '/dziekujemy.html', 'Submission must keep the confirmation page as its action');
+      assert.equal(formAction.pathname, '/thank-you.html', 'Submission must keep the confirmation page as its action');
       assert.equal(await form.locator('[role="status"]').count(), 0, 'The form must not contain inline success feedback');
 
       await assertNoJsContactOnly(page, contactUrl, formAction);
@@ -875,7 +875,7 @@ function custom404Scenario() {
       ['.not-found__actions a:last-child', '/contact.html'],
       ['#site-nav li:first-child a', '/index.html'],
       ['#site-nav .btn', '/contact.html#form'],
-      ['.footer__legal li:first-child a', '/polityka-prywatnosci.html']
+      ['.footer__legal li:first-child a', '/privacy-policy.html']
     ]) {
       assert.equal(await page.locator(selector).evaluate((el) => el.href), origin + expected);
     }
@@ -1364,7 +1364,7 @@ const scenarios = [
   contactValidationScenario('auto', 'dark'),
   contactGuestScenario(),
   contactOptionalStayScenario(),
-  { label: 'regulamin.html (baseline)', path: 'regulamin.html' }
+  { label: 'terms.html (baseline)', path: 'terms.html' }
 ];
 
 // Example: npm run test:a11y -- --scenario "nav breakpoint transition"

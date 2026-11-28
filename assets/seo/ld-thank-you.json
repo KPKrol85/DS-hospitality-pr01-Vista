@@ -11,10 +11,10 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://ds-hospitality-pr01-vista.netlify.app/polityka-prywatnosci.html#webpage",
-      "url": "https://ds-hospitality-pr01-vista.netlify.app/polityka-prywatnosci.html",
-      "name": "Vista | Polityka prywatności — Hotels & Travel",
-      "description": "Polityka prywatności serwisu Vista — Hotels & Travel — dowiedz się, jak przetwarzamy dane osobowe oraz jakie prawa przysługują użytkownikom.",
+      "@id": "https://ds-hospitality-pr01-vista.netlify.app/thank-you.html#webpage",
+      "url": "https://ds-hospitality-pr01-vista.netlify.app/thank-you.html",
+      "name": "Vista | Dziękujemy za zapytanie — Hotels & Travel",
+      "description": "Strona wyświetlana po przesłaniu zapytania o projekt Vista do Netlify Forms. Jej wyświetlenie nie potwierdza odbioru wiadomości przez operatora.",
       "isPartOf": {
         "@id": "https://ds-hospitality-pr01-vista.netlify.app/#website"
       },

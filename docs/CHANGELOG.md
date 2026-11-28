@@ -93,6 +93,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Excluded the offline fallback page from search indexing.
 - Replaced the embedded Google Maps view with a local map image and an external link to prevent automatic Google Maps requests from the contact page.
 - Consolidated the footer brand description and demonstration notice into a single disclosure beneath the footer brand.
+- Renamed the confirmation, about, privacy-policy, and terms pages and their JSON-LD files to English kebab-case URLs, with permanent Netlify redirects from the previous Polish paths.
 
 ### Fixed
 
