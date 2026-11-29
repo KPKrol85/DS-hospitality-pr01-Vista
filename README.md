@@ -117,7 +117,7 @@ Strony mają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter ora
 
 W pakiecie produkcyjnym przycisk „Zainstaluj aplikację” pojawia się w stopce, gdy przeglądarka udostępni okno instalacji. Jego wybranie otwiera natywne okno przeglądarki. Akcja instalacji nie zapisuje danych w `localStorage` ani `sessionStorage`.
 
-Instalacja PWA i tryb offline są niezależne. W stopce pakietu produkcyjnego, również w lokalnym podglądzie, „Włącz tryb offline” rejestruje workera i pobiera strony HTML oraz wymagane zasoby statyczne. Worker buforuje też odwiedzone strony i zasoby. Przy utracie połączenia może zwrócić zapisaną stronę lub `offline.html`. „Wyłącz tryb offline” usuwa zapisany wybór i pamięci Vista oraz wyrejestrowuje workera.
+Instalacja PWA i tryb offline są niezależne. W stopce pakietu produkcyjnego, również w lokalnym podglądzie, włączenie przełącznika „Tryb offline” rejestruje workera i pobiera strony HTML oraz wymagane zasoby statyczne. Worker buforuje też odwiedzone strony i zasoby. Przy utracie połączenia może zwrócić zapisaną stronę lub `offline.html`. Wyłączenie przełącznika usuwa zapisany wybór i pamięci Vista oraz wyrejestrowuje workera.
 
 Po odebraniu nowej wersji strony i workera wcześniejsze automatyczne rejestracje oraz ich pamięci są usuwane. Dotychczas zainstalowane aplikacje nadal działają online. Dostęp offline wymaga włączenia tej funkcji w stopce.
 
@@ -250,7 +250,7 @@ Pages include titles, descriptions, canonical URLs, Open Graph and Twitter metad
 
 In production builds, the “Zainstaluj aplikację” (Install app) button appears in the footer when the browser makes an install prompt available. Activating it opens the browser's native prompt. The install action does not write to `localStorage` or `sessionStorage`.
 
-PWA installation and offline mode are independent. In the production footer, including in local preview, “Włącz tryb offline” (Enable offline mode) registers the worker and downloads HTML pages and required static assets. The worker also caches visited pages and assets. When a navigation fails, it can serve a cached page or the offline fallback. “Wyłącz tryb offline” (Disable offline mode) removes the saved preference and Vista caches, then unregisters the worker.
+PWA installation and offline mode are independent. In the production footer, including in local preview, turning on the “Tryb offline” (Offline mode) switch registers the worker and downloads HTML pages and required static assets. The worker also caches visited pages and assets. When a navigation fails, it can serve a cached page or the offline fallback. Turning the switch off removes the saved preference and Vista caches, then unregisters the worker.
 
 Once the browser receives the new page and worker, Vista removes earlier automatic registrations and their caches. Existing installed apps continue to work online. Offline access resumes after the user enables it.
 

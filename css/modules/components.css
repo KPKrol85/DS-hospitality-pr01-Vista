@@ -1272,7 +1272,7 @@
 .offline-action {
   display: grid;
   justify-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   max-inline-size: 60ch;
   text-align: center;
 }
@@ -1280,4 +1280,103 @@
 .offline-action .btn[aria-disabled="true"] {
   cursor: default;
   transform: none;
+}
+
+.offline-action__retry[hidden] {
+  display: none;
+}
+
+/* Offline switch: the whole button, label included, is the 44px target; the 36 × 20 track is decorative.
+   The thumb position carries the state: start = off, centre = unknown, end = on. */
+.offline-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 0 var(--space-xs);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-300);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.offline-switch__track {
+  --switch-edge: var(--muted);
+  --switch-fill: transparent;
+  --switch-thumb: var(--muted);
+  flex: none;
+  display: flex;
+  align-items: center;
+  inline-size: 36px;
+  block-size: 20px;
+  padding: 2px;
+  border: 1px solid var(--switch-edge);
+  border-radius: var(--radius-full);
+  background: var(--switch-fill);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.offline-switch__thumb {
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid var(--switch-thumb);
+  border-radius: var(--radius-full);
+  background: var(--switch-thumb);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.offline-switch[data-state="unknown"] .offline-switch__thumb {
+  transform: translateX(8px);
+}
+
+.offline-switch[aria-checked="true"] .offline-switch__track {
+  --switch-edge: var(--primary);
+  --switch-fill: var(--primary);
+  --switch-thumb: var(--bg-elev);
+}
+
+.offline-switch[aria-checked="true"] .offline-switch__thumb {
+  transform: translateX(16px);
+}
+
+.offline-switch[aria-disabled="false"]:hover {
+  color: var(--primary);
+}
+
+.offline-switch[aria-disabled="false"]:hover .offline-switch__track {
+  --switch-edge: var(--primary);
+}
+
+/* Unavailable, or unknown with a separate recovery action. */
+.offline-switch[aria-disabled="true"] {
+  cursor: default;
+}
+
+.offline-switch[aria-disabled="true"] .offline-switch__track {
+  opacity: 0.5;
+}
+
+/* Busy: the last state stays visible at full contrast, with a hollow thumb. */
+.offline-action[data-busy] :is(.offline-switch, .btn) {
+  cursor: progress;
+}
+
+.offline-action[data-busy] .offline-switch__track {
+  opacity: 1;
+}
+
+.offline-action[data-busy] .offline-switch__thumb {
+  background: transparent;
 }

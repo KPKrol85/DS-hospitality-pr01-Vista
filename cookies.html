@@ -188,7 +188,7 @@
               <h3>Technologie niezbędne</h3>
               <p>Umożliwiają prawidłowe i bezpieczne funkcjonowanie Serwisu albo dostarczenie funkcjonalności wyraźnie żądanej przez Użytkownika.</p>
               <h3>Technologie funkcjonalne</h3>
-              <p>Pozwalają zapamiętać ustawienia wybrane przez Użytkownika lub dostosować działanie wybranych funkcji. Klucz <code>theme-pref</code> jest zapisywany po wyborze jasnego lub ciemnego motywu. Tryb offline jest opcjonalny i domyślnie wyłączony. W wersji produkcyjnej Użytkownik może go uruchomić przyciskiem „Włącz tryb offline” w stopce. Cache Storage używana przez Vista jest odrębna od zwykłej pamięci podręcznej HTTP przeglądarki.</p>
+              <p>Pozwalają zapamiętać ustawienia wybrane przez Użytkownika lub dostosować działanie wybranych funkcji. Klucz <code>theme-pref</code> jest zapisywany po wyborze jasnego lub ciemnego motywu. Tryb offline jest opcjonalny i domyślnie wyłączony. W wersji produkcyjnej Użytkownik może go uruchomić przełącznikiem „Tryb offline” w stopce. Cache Storage używana przez Vista jest odrębna od zwykłej pamięci podręcznej HTTP przeglądarki.</p>
               <p>W wersji produkcyjnej przycisk „Zainstaluj aplikację” pojawia się w stopce, gdy przeglądarka udostępni możliwość otwarcia okna instalacji. Instalacja aplikacji i jej uruchomienie nie włączają trybu offline. Serwis nie zapisuje w pamięci przeglądarki informacji o wyświetleniu przycisku ani o wyborze dokonanym w oknie instalacji.</p>
               <p>Dane dawnego banera instalacyjnego mogą pozostać w pamięci przeglądarki po aktualizacji Serwisu. Aktualna wersja Serwisu ich nie odczytuje ani nie usuwa automatycznie.</p>
               <h3 id="technology-inventory-heading">Wykaz technologii stosowanych w Serwisie</h3>
@@ -290,7 +290,7 @@
             <section class="legal-section" id="zarzadzanie-ustawieniami" aria-labelledby="zarzadzanie-ustawieniami-heading">
               <h2 id="zarzadzanie-ustawieniami-heading">6. Zarządzanie ustawieniami cookies i podobnych technologii <a class="legal-anchor" href="#cookies-heading" aria-label="Wróć na górę strony">↑</a></h2>
               <p>W aktualnej wersji Serwisu nie wdrożono mechanizmu zarządzania zgodą na technologie przechowywania danych.</p>
-              <p>Opcja „Wyłącz tryb offline” w stopce usuwa wpis wyboru z IndexedDB i pamięci offline Vista. Po zakończeniu usuwania Serwis wyrejestrowuje swojego Service Workera. Wyłączenie nie zmienia zapisanego motywu ani zwykłej pamięci podręcznej HTTP.</p>
+              <p>Wyłączenie przełącznika „Tryb offline” w stopce usuwa wpis wyboru z IndexedDB i pamięci offline Vista. Po zakończeniu usuwania Serwis wyrejestrowuje swojego Service Workera. Wyłączenie nie zmienia zapisanego motywu ani zwykłej pamięci podręcznej HTTP.</p>
               <p>Przy aktualizacji poprzedniej wersji Serwis usuwa automatyczne rejestracje Vista i powiązane pamięci po otrzymaniu przez przeglądarkę nowego pakietu i workera. Urządzenia pozostające offline przejdą tę zmianę po ponownym połączeniu. Dotychczas zainstalowana aplikacja pozostaje dostępna online, a dostęp offline wymaga włączenia tej funkcji.</p>
               <p>Użytkownik może zarządzać technologiami przechowywania danych poprzez ustawienia używanej przeglądarki internetowej lub usunięcie danych witryny zapisanych w przeglądarce.</p>
               <p>W zależności od przeglądarki Użytkownik może w szczególności:</p>

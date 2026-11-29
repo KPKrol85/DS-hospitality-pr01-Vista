@@ -94,6 +94,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Replaced the embedded Google Maps view with a local map image and an external link to prevent automatic Google Maps requests from the contact page.
 - Consolidated the footer brand description and demonstration notice into a single disclosure beneath the footer brand.
 - Renamed the confirmation, about, privacy-policy, and terms pages and their JSON-LD files to English kebab-case URLs, with permanent Netlify redirects from the previous Polish paths.
+- Replaced the footer offline-mode button with a compact accessible switch that reports only confirmed offline states and moves recovery operations to separate labelled actions.
 
 ### Fixed
 

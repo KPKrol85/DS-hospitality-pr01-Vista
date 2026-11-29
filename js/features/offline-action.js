@@ -8,18 +8,23 @@ const COMMAND_TIMEOUT = 30000;
 const WORKER_URL = new URL("/pwa/service-worker.js", location.origin).href;
 const ROOT_SCOPE = new URL("/", location.origin).href;
 
+// [status, switch state, action, recovery label]. "on" and "off" are confirmed states shown as a
+// switch; "unknown" is never shown as on or off. An action with a recovery label belongs to the
+// recovery button, otherwise to the switch. Views without a switch state are operations in
+// progress: they keep the last rendered switch state and recovery label, both inactive.
 const views = {
-  checking: ["Włącz tryb offline", "Sprawdzanie trybu offline…"],
-  off: ["Włącz tryb offline", "Tryb offline jest wyłączony.", "prepare"],
-  preparing: ["Włącz tryb offline", "Pobieranie zasobów do trybu offline…"],
-  ready: ["Wyłącz tryb offline", "Tryb offline jest gotowy.", "disable"],
-  disabling: ["Wyłącz tryb offline", "Usuwanie zapisanych zasobów offline…"],
-  prepareFailed: ["Włącz tryb offline", "Nie udało się przygotować trybu offline. Spróbuj ponownie.", "prepare"],
-  incomplete: ["Wyłącz tryb offline", "Nie udało się potwierdzić gotowości trybu offline. Wyłącz tryb offline i włącz go ponownie.", "disable"],
-  disableFailed: ["Wyłącz tryb offline", "Nie udało się zakończyć wyłączania trybu offline. Spróbuj ponownie.", "disable"],
-  cleanupFailed: ["Ponów usuwanie danych offline", "Nie udało się usunąć danych trybu offline. Możesz spróbować ponownie.", "refresh"],
-  checkFailed: ["Sprawdź tryb offline ponownie", "Nie udało się sprawdzić trybu offline. Możesz nadal korzystać z serwisu online.", "refresh"],
-  unavailable: ["Włącz tryb offline", "Tryb offline jest niedostępny w tej przeglądarce."],
+  checking: ["Sprawdzanie trybu offline…"],
+  off: ["Tryb offline jest wyłączony.", "off", "prepare"],
+  preparing: ["Pobieranie zasobów offline…"],
+  ready: ["Tryb offline jest włączony.", "on", "disable"],
+  disabling: ["Usuwanie danych offline…"],
+  prepareReverted: ["Nie udało się włączyć trybu offline. Tryb offline pozostaje wyłączony.", "off", "prepare"],
+  prepareFailed: ["Nie udało się włączyć trybu offline.", "unknown", "prepare", "Ponów włączanie"],
+  incomplete: ["Nie udało się potwierdzić gotowości trybu offline. Wyłącz go i włącz ponownie.", "unknown", "disable", "Wyłącz tryb offline"],
+  disableFailed: ["Nie udało się wyłączyć trybu offline.", "unknown", "disable", "Ponów wyłączanie"],
+  cleanupFailed: ["Nie udało się usunąć danych offline.", "unknown", "refresh", "Ponów usuwanie"],
+  checkFailed: ["Nie udało się sprawdzić trybu offline. Serwis nadal działa online.", "unknown", "refresh", "Sprawdź ponownie"],
+  unavailable: ["Tryb offline jest niedostępny w tej przeglądarce.", "off"],
 };
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -138,14 +143,30 @@ export function initOfflineAction() {
   control.className = "offline-action";
   const explanation = document.createElement("p");
   explanation.id = "vista-offline-explanation";
-  explanation.textContent = "Po włączeniu trybu offline Vista pobierze i zapisze strony oraz wybrane zasoby w tej przeglądarce, aby można było z nich korzystać bez Internetu.";
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "btn btn--ghost";
-  button.setAttribute("aria-describedby", explanation.id);
+  explanation.textContent = "Zapisz strony i wybrane zasoby w przeglądarce, aby korzystać z nich offline.";
   const status = document.createElement("p");
+  status.id = "vista-offline-status";
   status.setAttribute("role", "status");
-  control.append(explanation, button, status);
+  const unconfirmed = document.createElement("span");
+  unconfirmed.id = "vista-offline-unconfirmed";
+  unconfirmed.hidden = true;
+  unconfirmed.textContent = "Stan trybu offline jest niepotwierdzony.";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "offline-switch";
+  const track = document.createElement("span");
+  track.className = "offline-switch__track";
+  track.setAttribute("aria-hidden", "true");
+  const thumb = document.createElement("span");
+  thumb.className = "offline-switch__thumb";
+  track.append(thumb);
+  toggle.append("Tryb offline", track);
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "btn btn--link offline-action__retry";
+  retry.setAttribute("aria-describedby", status.id);
+  retry.hidden = true;
+  control.append(toggle, explanation, status, unconfirmed, retry);
   footerBottom.append(control);
 
   let selection;
@@ -154,14 +175,43 @@ export function initOfflineAction() {
   let interacting = false;
   let lastUpdate = -Infinity;
 
-  function render(view, token) {
-    const [label, message, action] = views[view];
-    selection = { action, token };
-    button.textContent = label;
-    button.setAttribute("aria-disabled", String(!action));
-    if (status.textContent !== message) status.textContent = message;
+  // A confirmed state is a switch. An unknown state is a plain (always inactive) button
+  // described as unconfirmed, so it is never announced as an unchecked switch.
+  function showState(state) {
+    toggle.dataset.state = state;
+    if (state === "unknown") {
+      toggle.removeAttribute("role");
+      toggle.removeAttribute("aria-checked");
+      toggle.setAttribute("aria-describedby", `${unconfirmed.id} ${explanation.id} ${status.id}`);
+    } else {
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", String(state === "on"));
+      toggle.setAttribute("aria-describedby", `${explanation.id} ${status.id}`);
+    }
   }
 
+  function render(view, token) {
+    const [message, state, action, recovery] = views[view];
+    const focused = document.activeElement;
+    if (state) {
+      showState(state);
+      retry.hidden = !recovery;
+      if (recovery && retry.textContent !== recovery) retry.textContent = recovery;
+    }
+    const target = action ? (recovery ? retry : toggle) : null;
+    selection = { action, token, target };
+    toggle.setAttribute("aria-disabled", String(target !== toggle));
+    retry.setAttribute("aria-disabled", String(target !== retry));
+    control.toggleAttribute("data-busy", !state);
+    if (status.textContent !== message) status.textContent = message;
+
+    // Keep focus on the control that holds the action, and never on a hidden one. Focus is read
+    // before the update because hiding the focused button can blur it.
+    if (focused === retry && retry.hidden) toggle.focus();
+    else if (focused === toggle && target === retry) retry.focus();
+  }
+
+  showState("unknown");
   render(supported ? "checking" : "unavailable");
   if (!supported) return;
 
@@ -211,7 +261,7 @@ export function initOfflineAction() {
       const result = await askWorker(worker, action, state.token);
       if (result.phase === "off") {
         await unregisterCleanWorker(registration, worker, serviceWorkers);
-        render(state.phase === "preparing" ? "prepareFailed" : "off");
+        render(state.phase === "preparing" ? "prepareReverted" : "off");
       } else if (result.phase === "enabled") {
         await displayEnabled(result, worker);
       } else {
@@ -291,8 +341,8 @@ export function initOfflineAction() {
     }
   }
 
-  button.addEventListener("click", async (event) => {
-    if (!event.isTrusted || !selection.action || interacting || refreshing) return;
+  async function activate(event) {
+    if (!event.isTrusted || event.currentTarget !== selection.target || interacting || refreshing) return;
     const operation = selection;
     if (operation.action === "refresh") {
       render("checking");
@@ -311,8 +361,10 @@ export function initOfflineAction() {
     } finally {
       interacting = false;
     }
-  });
+  }
 
+  toggle.addEventListener("click", activate);
+  retry.addEventListener("click", activate);
   serviceWorkers.addEventListener("controllerchange", () => {
     if (!interacting) void refresh();
   });
