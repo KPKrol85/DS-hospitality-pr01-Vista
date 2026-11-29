@@ -68,7 +68,7 @@
 ## 7. PWA & Offline Support
 
 - [x] The PWA manifest, application icons, shortcuts, and screenshots are valid and current, where applicable.
-- [x] PWA installation and launch behavior work correctly on supported devices.
+- [ ] PWA installation and launch behavior work correctly on supported devices.
 - [x] Service Worker registration, caching, and application updates work as intended.
 - [x] Offline fallback and connection recovery function within the supported scope.
 - [x] No unresolved Service Worker or cache-related errors remain.
@@ -123,6 +123,7 @@
 - Current `main` commit before release verification: `c0d54f3c37cff8b272f60b662f8f148d9f6ec103`.
 - Existing historical tag `v1.0.0` was created on 2026-10-04 and points to an earlier commit. Its removal and replacement are deferred until the final release workflow.
 - Release commit, production deployment, final tag, and owner approval remain pending.
+- Section 7 PWA installation was reopened on 2026-11-29: the delayed installation banner was verified only with simulated `beforeinstallprompt` events in Chromium; native installation on supported devices requires re-verification.
 
 ---
 

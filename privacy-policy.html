@@ -367,8 +367,8 @@
             <section class="legal-section" id="pliki-cookies" aria-labelledby="pliki-cookies-heading">
               <h2 id="pliki-cookies-heading">11. Pliki cookies i podobne technologie <a class="legal-anchor" href="#legal-heading" aria-label="Wróć na górę strony">↑</a></h2>
               <p>Serwis korzysta z technologii przechowywania danych w zakresie odpowiadającym jego rzeczywistemu działaniu.</p>
-              <ul><li><code>localStorage</code> zapisuje wybrany motyw,</li><li>IndexedDB, Cache Storage i Service Worker obsługują tryb offline włączony przez Użytkownika.</li></ul>
-              <p>Gdy przeglądarka udostępni instalację aplikacji, Użytkownik może otworzyć jej okno instalacji przyciskiem w stopce wersji produkcyjnej Serwisu. Instalacja i uruchomienie aplikacji są niezależne od trybu offline. Serwis nie zapisuje w pamięci przeglądarki informacji o wyświetleniu przycisku ani o wyborze dokonanym w oknie instalacji.</p>
+              <ul><li><code>localStorage</code> zapisuje wybrany motyw,</li><li><code>sessionStorage</code> zapamiętuje do końca sesji karty zamknięcie banera instalacji aplikacji,</li><li>IndexedDB, Cache Storage i Service Worker obsługują tryb offline włączony przez Użytkownika.</li></ul>
+              <p>Gdy przeglądarka udostępni instalację aplikacji, w wersji produkcyjnej Serwisu po 10 sekundach widocznego przeglądania strony wyświetla się baner instalacji. Jego przycisk „Zainstaluj aplikację” otwiera okno instalacji przeglądarki. Instalacja i uruchomienie aplikacji są niezależne od trybu offline. Zamknięcie banera albo rozpoczęcie instalacji zapisuje w <code>sessionStorage</code> wyłącznie informację o ukryciu banera do końca sesji karty przeglądarki. Serwis nie zapisuje czasu przeglądania, liczby wyświetleń banera ani wyboru dokonanego w oknie instalacji.</p>
               <p>W kodzie aktualnej wersji Serwisu nie stwierdzono ustawiania klasycznych plików cookies przez sam Serwis. Nie wdrożono mechanizmu zarządzania zgodą na technologie przechowywania danych. Po przejściu do Google Maps Google może stosować własne technologie przechowywania danych zgodnie z zasadami tej usługi.</p>
               <p>Szczegółowy wykaz technologii, ich cele, dostawcy i okresy przechowywania znajdują się w dokumencie <a href="cookies.html">Polityka cookies</a>.</p>
             </section>
@@ -397,7 +397,7 @@
               <p>Administrator udziela odpowiedzi bez zbędnej zwłoki, z uwzględnieniem charakteru żądania oraz terminów wynikających z obowiązujących przepisów.</p>
             </section>
 
-            <p class="legal-updated"><strong>Data ostatniej aktualizacji:</strong> <time datetime="2026-11-24">24.11.2026</time></p>
+            <p class="legal-updated"><strong>Data ostatniej aktualizacji:</strong> <time datetime="2026-11-29">29.11.2026</time></p>
           </article>
         </div>
       </section>

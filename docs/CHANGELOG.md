@@ -95,6 +95,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Consolidated the footer brand description and demonstration notice into a single disclosure beneath the footer brand.
 - Renamed the confirmation, about, privacy-policy, and terms pages and their JSON-LD files to English kebab-case URLs, with permanent Netlify redirects from the previous Polish paths.
 - Replaced the footer offline-mode button with a compact accessible switch that reports only confirmed offline states and moves recovery operations to separate labelled actions.
+- Replaced the footer PWA install button with a dismissible bottom-right banner shown after 10 seconds of visible browsing, deferred during conflicting interactions and suppressed for the rest of the tab session after dismissal or an installation attempt.
 
 ### Fixed
 

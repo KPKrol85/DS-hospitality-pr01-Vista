@@ -115,7 +115,9 @@ Strony mają tytuły, opisy, adresy canonical, metadane Open Graph i Twitter ora
 
 ### PWA i obsługa offline
 
-W pakiecie produkcyjnym przycisk „Zainstaluj aplikację” pojawia się w stopce, gdy przeglądarka udostępni okno instalacji. Jego wybranie otwiera natywne okno przeglądarki. Akcja instalacji nie zapisuje danych w `localStorage` ani `sessionStorage`.
+W pakiecie produkcyjnym, gdy przeglądarka udostępni natywną instalację, w prawym dolnym rogu pojawia się baner „Zainstaluj Vista” po 10 sekundach widocznego przeglądania bieżącej strony. Czas, gdy karta jest w tle, nie jest liczony. Czas nie jest zapisywany i biegnie od nowa na każdej wczytanej stronie. Baner nie pojawia się w zainstalowanej aplikacji ani na stronach `404.html`, `offline.html` i `thank-you.html`. Ustępuje otwartemu menu mobilnemu, lightboksowi i aktywnemu polu formularza. Przycisk „Zainstaluj aplikację” otwiera natywne okno przeglądarki.
+
+Zamknięcie banera albo rozpoczęcie instalacji zapisuje w `sessionStorage` wyłącznie flagę `vista-install-dismissed`. Wyłącza ona baner do końca sesji karty, także po przejściu na inną stronę i odświeżeniu. Gdy ta pamięć jest niedostępna, baner pozostaje ukryty tylko na bieżącej stronie. Czas przeglądania, liczba wyświetleń i wynik instalacji nie są zapisywane.
 
 Instalacja PWA i tryb offline są niezależne. W stopce pakietu produkcyjnego, również w lokalnym podglądzie, włączenie przełącznika „Tryb offline” rejestruje workera i pobiera strony HTML oraz wymagane zasoby statyczne. Worker buforuje też odwiedzone strony i zasoby. Przy utracie połączenia może zwrócić zapisaną stronę lub `offline.html`. Wyłączenie przełącznika usuwa zapisany wybór i pamięci Vista oraz wyrejestrowuje workera.
 
@@ -127,7 +129,7 @@ Strony używają obrazów `picture`/`srcset` w formatach AVIF, WebP i formacie z
 
 ### Dane i trwałość stanu
 
-`localStorage` przechowuje preferencję motywu (`theme-pref`). IndexedDB przechowuje stan trybu offline, a Cache Storage jego wersjonowane zasoby. Formularz nie zapisuje rezerwacji w aplikacji. Jest skonfigurowany jako zapytanie dla Netlify Forms.
+`localStorage` przechowuje preferencję motywu (`theme-pref`), a `sessionStorage` flagę zamknięcia banera instalacji (`vista-install-dismissed`). IndexedDB przechowuje stan trybu offline, a Cache Storage jego wersjonowane zasoby. Formularz nie zapisuje rezerwacji w aplikacji. Jest skonfigurowany jako zapytanie dla Netlify Forms.
 
 ### Licencja
 
@@ -248,7 +250,9 @@ Pages include titles, descriptions, canonical URLs, Open Graph and Twitter metad
 
 ### PWA and Offline Support
 
-In production builds, the “Zainstaluj aplikację” (Install app) button appears in the footer when the browser makes an install prompt available. Activating it opens the browser's native prompt. The install action does not write to `localStorage` or `sessionStorage`.
+In production builds, when the browser makes native installation available, a “Zainstaluj Vista” (Install Vista) banner appears in the bottom-right corner after 10 seconds of visible browsing on the current page. Time spent in a background tab does not count. The time is not stored and restarts on every page load. The banner never appears in the installed app or on `404.html`, `offline.html`, and `thank-you.html`. It gives way to the open mobile navigation, a lightbox, and an active form field. Its “Zainstaluj aplikację” (Install app) button opens the browser's native prompt.
+
+Closing the banner or starting installation stores only the `vista-install-dismissed` flag in `sessionStorage`. The flag suppresses the banner for the rest of the tab session, including later navigation and reloads. If session storage is unavailable, the banner stays suppressed on the current page only. Browsing time, impressions, and installation outcomes are not stored.
 
 PWA installation and offline mode are independent. In the production footer, including in local preview, turning on the “Tryb offline” (Offline mode) switch registers the worker and downloads HTML pages and required static assets. The worker also caches visited pages and assets. When a navigation fails, it can serve a cached page or the offline fallback. Turning the switch off removes the saved preference and Vista caches, then unregisters the worker.
 
@@ -260,7 +264,7 @@ Pages use `picture`/`srcset` images in AVIF, WebP, and fallback formats, while t
 
 ### Data and State Persistence
 
-`localStorage` stores the theme preference (`theme-pref`). IndexedDB stores the offline activation state, and Cache Storage holds versioned offline resources. The form does not save reservations in the application. It is configured as a Netlify Forms inquiry.
+`localStorage` stores the theme preference (`theme-pref`), and `sessionStorage` stores the install-banner dismissal flag (`vista-install-dismissed`). IndexedDB stores the offline activation state, and Cache Storage holds versioned offline resources. The form does not save reservations in the application. It is configured as a Netlify Forms inquiry.
 
 ### License
 

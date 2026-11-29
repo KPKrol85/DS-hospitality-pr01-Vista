@@ -1261,7 +1261,6 @@
 
 /* Footer PWA actions */
 
-.install-action,
 .offline-action .btn {
   --btn-min-inline-size: 0;
   min-block-size: 44px;
@@ -1379,4 +1378,119 @@
 
 .offline-action[data-busy] .offline-switch__thumb {
   background: transparent;
+}
+
+/* Install banner: a non-modal Surface, full width on narrow screens and bottom-right from 480px.
+   It shares the header layer, below modal overlays. While it is shown, the page end and focus
+   scrolling keep clear of it (--install-banner-space is its measured height plus bottom offset). */
+
+.has-install-banner {
+  scroll-padding-block-end: calc(var(--install-banner-space, 0px) + var(--space-xs));
+}
+
+.has-install-banner body {
+  padding-block-end: calc(var(--install-banner-space, 0px) + var(--space-xs));
+}
+
+.install-banner {
+  position: fixed;
+  inset-inline: calc(var(--space-sm) + env(safe-area-inset-left, 0px)) calc(var(--space-sm) + env(safe-area-inset-right, 0px));
+  inset-block-end: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon content close"
+    "action action action";
+  align-items: center;
+  gap: var(--space-sm) var(--space-xs);
+  padding: var(--space-sm);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, var(--muted) 40%);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: var(--elev-high);
+  animation: install-banner-enter 0.3s ease-out;
+}
+
+.install-banner[hidden] {
+  display: none;
+}
+
+.install-banner__icon {
+  grid-area: icon;
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.install-banner__content {
+  grid-area: content;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.install-banner__title {
+  margin: 0;
+  font-size: var(--fs-400);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+.install-banner__text {
+  color: var(--muted);
+  font-size: var(--fs-300);
+  line-height: var(--lh-normal);
+}
+
+/* A 44px target whose 20px icon sits near the corner. */
+.install-banner__close {
+  grid-area: close;
+  align-self: start;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.install-banner__close:hover {
+  background: color-mix(in oklab, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.install-banner__close .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.install-banner__install {
+  --btn-min-inline-size: 0;
+  grid-area: action;
+  min-block-size: 44px;
+  font-size: var(--fs-300);
+}
+
+@keyframes install-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-sm));
+  }
+}
+
+@media (min-width: 480px) {
+  .install-banner {
+    inset-inline-start: auto;
+    inset-inline-end: calc(var(--space-md) + env(safe-area-inset-right, 0px));
+    inset-block-end: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    inline-size: 300px;
+  }
 }
