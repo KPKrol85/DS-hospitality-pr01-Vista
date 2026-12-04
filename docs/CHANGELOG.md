@@ -56,6 +56,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added GitHub Actions CI running `qa:fast` and production builds for `main`, with accessibility checks on pull requests and manual runs.
 - Packaged third-party license notices with production assets and verified their presence during builds.
 - Established canonical header and footer partials synchronized into all root pages by `sync:partials`, with a read-only `check:partials` gate in `qa:fast` and production builds.
+- Updated Sharp to 0.35.6 (requiring Node.js 20.9 or later) and patched vulnerable transitive build dependencies, resolving all 11 reported npm audit findings.
 
 ### Changed
 
