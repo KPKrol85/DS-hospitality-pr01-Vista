@@ -32,7 +32,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added responsive navigation, persisted light/dark/auto theme preferences, and a dismissible project notice.
 - Implemented a validated Netlify Forms inquiry flow with offer prefill and a confirmation page, without reservation processing.
 - Introduced a web app manifest, versioned service worker, cached assets and pages, and an offline fallback.
-- Added a production-only PWA install banner shown after 10 seconds of visible browsing when the browser offers installation, with a 14-day dismissal period.
+- Added a production-only, dismissible bottom-right PWA install banner shown after 10 seconds of visible browsing when the browser supports native installation, deferred during conflicting interactions and suppressed for the rest of the tab session after dismissal or an installation attempt.
 - Added page metadata, JSON-LD, sitemap and robots rules, Netlify headers and redirects, and a custom 404 route.
 
 ### Documentation
@@ -63,7 +63,6 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 ### Changed
 
 - Made offline access opt-in, added a control to remove offline data, and retired earlier automatic service worker caches.
-- Replaced the automatic PWA install banner with a user-initiated footer action that does not store browsing time or dismissal state.
 - Identified testimonials and offers as fictional demonstration content and broadened contact messaging to all KP_Code Digital Studio projects.
 - Replaced the automatic project modal with permanent footer disclosures identifying the fictional brand, illustrative content, and KP_Code authorship.
 - Clarified contact CTAs and the PWA shortcut to distinguish project inquiries from hotel reservations.
@@ -98,7 +97,6 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Consolidated the footer brand description and demonstration notice into a single disclosure beneath the footer brand.
 - Renamed the confirmation, about, privacy-policy, and terms pages and their JSON-LD files to English kebab-case URLs, with permanent Netlify redirects from the previous Polish paths.
 - Replaced the footer offline-mode button with a compact accessible switch that reports only confirmed offline states and moves recovery operations to separate labelled actions.
-- Replaced the footer PWA install button with a dismissible bottom-right banner shown after 10 seconds of visible browsing, deferred during conflicting interactions and suppressed for the rest of the tab session after dismissal or an installation attempt.
 
 ### Fixed
 
