@@ -3,9 +3,9 @@
 **Project:** DS-hospitality-pr01-Vista
 **Version:** 1.0.0
 **Owner:** Kamil Król — KP_Code Digital Studio
-**Verification date:** 2026-11-07
+**Verification date:** 2026-12-04
 **Production URL:** https://ds-hospitality-pr01-vista.netlify.app/
-**Status:** IN PROGRESS
+**Status:** COMPLETED
 
 **Verification rule:** Confirm each item using current project evidence and final checks. Mark non-applicable items as `N/A` with a brief reason. Unresolved release-blocking issues prevent release approval.
 
@@ -93,37 +93,40 @@
 
 ## 10. Deployment & Release
 
-- [ ] All approved release changes have been committed, and the Git working tree is clean.
-- [ ] The intended release commit and version have been confirmed.
-- [ ] GitHub Actions or the configured CI pipeline reports SUCCESS for the intended release commit.
-- [ ] The approved production build has been deployed from the correct source revision.
-- [ ] The production website is accessible over HTTPS and loads essential resources correctly.
-- [ ] A production smoke test confirms the functionality of critical pages and interactions.
-- [ ] Production-dependent functionality, including form delivery and spam protection, has been verified where applicable.
-- [ ] Hosting configuration, redirects, and security headers have been verified in production.
-- [ ] No unresolved release-blocking issues remain.
-- [ ] The project owner has approved the release.
-- [ ] The Git tag has been created for the approved version and correct commit.
-- [ ] The tag has been pushed and verified in the remote repository.
+- [x] All approved release changes have been committed, and the Git working tree is clean.
+- [x] The intended release commit and version have been confirmed.
+- [x] GitHub Actions or the configured CI pipeline reports SUCCESS for the intended release commit.
+- [x] The approved production build has been deployed from the correct source revision.
+- [x] The production website is accessible over HTTPS and loads essential resources correctly.
+- [x] A production smoke test confirms the functionality of critical pages and interactions.
+- [x] Production-dependent functionality, including form delivery and spam protection, has been verified where applicable.
+- [x] Hosting configuration, redirects, and security headers have been verified in production.
+- [x] No unresolved release-blocking issues remain.
+- [x] The project owner has approved the release.
+- [x] The Git tag has been created for the approved version and correct commit.
+- [x] The tag has been pushed and verified in the remote repository.
 
 ---
 
 ## Final Release Status
 
-**Result:** PENDING
+**Result:** PASS — RELEASE APPROVED
 **Version:** 1.0.0
-**Release commit:** PENDING
-**Git tag:** PENDING
+**Release commit:** `f0916f2746c09b519708063f9950c5283bce080f`
+**Git tag:** `v1.0.0`
 **Production URL:** https://ds-hospitality-pr01-vista.netlify.app/
-**Release date:** PENDING
+**Release date:** 2026-12-04
+**Verification:** 65/65 items completed.
 
 **Notes / exceptions:**
 
-- Final release verification has not yet been completed.
-- Current `main` commit before release verification: `c0d54f3c37cff8b272f60b662f8f148d9f6ec103`.
-- Existing historical tag `v1.0.0` was created on 2026-10-04 and points to an earlier commit. Its removal and replacement are deferred until the final release workflow.
-- Release commit, production deployment, final tag, and owner approval remain pending.
-- Section 7 PWA installation was reopened on 2026-11-29: the delayed installation banner was verified only with simulated `beforeinstallprompt` events in Chromium; native installation on supported devices requires re-verification.
+- Completed all release verification checks and obtained formal approval from the project owner.
+- Confirmed successful GitHub Actions CI for the release commit (run `47408074647`).
+- Verified the production deployment on Netlify (deploy `6b1314a20f88666dd2b998bc`).
+- Replaced the historical `v1.0.0` tag created on 2026-10-04, previously pointing to `4fea2c904847d3971d31a29f60213bf463e91660`, with a new annotated tag pointing to the approved release commit.
+- Completed native PWA installation, launch, offline operation, and connection recovery verification in Chrome on Windows, resolving the Section 7 verification item reopened on 2026-11-29.
+- Investigated Chrome lazy-loaded image diagnostics and found no attributable layout instability in the tested scenarios. No implementation changes were required.
+- Final release documentation is maintained in a separate post-tag commit to preserve the identity of the verified production revision.
 
 ---
 

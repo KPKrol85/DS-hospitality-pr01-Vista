@@ -23,6 +23,8 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
 ### Added
 
 - Imported the Vista multi-page hospitality demonstration with room, offer, gallery, contact, legal, error, and offline pages.
